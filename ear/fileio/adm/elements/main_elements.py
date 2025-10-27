@@ -445,19 +445,6 @@ class AudioStreamFormat(ADMElement):
     audioChannelFormatIDRef = attrib(default=None)
     audioPackFormatIDRef = attrib(default=None)
 
-    def lazy_lookup_references(self, adm):
-        if self.audioChannelFormatIDRef is not None:
-            self.audioChannelFormat = adm.lookup_element(self.audioChannelFormatIDRef)
-            self.audioChannelFormatIDRef = None
-        if self.audioPackFormatIDRef is not None:
-            self.audioPackFormat = adm.lookup_element(self.audioPackFormatIDRef)
-            self.audioPackFormatIDRef = None
-        if self.audioTrackFormatIDRef is not None:
-            for ref in self.audioTrackFormatIDRef:
-                track_format = adm.lookup_element(ref)
-                _link_track_stream_format(track_format, self)
-            self.audioTrackFormatIDRef = None
-
     def validate(self, adm=None):
         super(AudioStreamFormat, self).validate(adm=adm)
         if self.audioPackFormat is not None and self.audioChannelFormat is not None:
