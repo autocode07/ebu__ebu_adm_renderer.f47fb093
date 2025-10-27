@@ -1294,10 +1294,6 @@ class MainElementHandler:
         def handle_gainInteractionRange(kwargs, element):
             gains = {}
             for sub_element in xpath(element, "{ns}gainInteractionRange"):
-                try:
-                    bound = sub_element.attrib["bound"]
-                except KeyError:
-                    raise ValueError("missing bound attr")
 
                 if bound not in ("min", "max"):
                     raise ValueError(f"bound {bound!r} is not 'min' or 'max'")
