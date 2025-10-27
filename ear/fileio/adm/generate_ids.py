@@ -1,7 +1,6 @@
 def non_common(elements):
-    for element in elements:
-        if not element.is_common_definition:
-            yield element
+    """TODO: Implement this function"""
+    return [element for element in elements if not getattr(element, 'commonDefinition', False)]
 
 
 def _stream_track_formats(adm, stream_format):
