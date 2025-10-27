@@ -117,10 +117,6 @@ class ADM(object):
         """Add an audioContent."""
         self._ac.append(content)
 
-    def addAudioObject(self, audioobject: elements.AudioObject):
-        """Add an audioObject."""
-        self._ao.append(audioobject)
-
     def addAudioPackFormat(self, packformat: elements.AudioPackFormat):
         """Add an audioPackFormat."""
         self._apf.append(packformat)
@@ -145,10 +141,6 @@ class ADM(object):
     def elements(self):
         """Iterator over all elements."""
         return chain(*self._object_lists)
-
-    def __getitem__(self, key):
-        """Get an element by ID."""
-        return self.lookup_element(key)
 
     def lookup_element(self, key):
         """Get an element by ID."""
