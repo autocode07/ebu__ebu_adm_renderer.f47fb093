@@ -81,7 +81,7 @@ class ExtentPanner(object):
         assert value.n_rows == self.n_rows
 
 
-class PolarExtentPanner(ExtentPanner):
+class PolarExtentPanner():
 
     fade_width = 10.0  # degrees
 
