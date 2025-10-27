@@ -339,15 +339,7 @@ def extra_pos_vertical_nominal(layout):
     extra_channels = []
     downmix = list(np.identity(len(layout.channels)))
 
-    pos = np.rec.array([(channel.polar_nominal_position.azimuth, channel.polar_nominal_position.elevation,
-                         channel.polar_position.azimuth, channel.polar_position.elevation)
-                        for channel in layout.channels],
-                       dtype=[("nominal_az", float), ("nominal_el", float),
-                              ("real_az", float), ("real_el", float)])
-
     mid = (-10 <= pos.nominal_el) & (pos.nominal_el <= 10)
-
-    layers = [(-30, -70, -10), (30, 10, 70)]
     for layer_nominal_el, layer_lb, layer_ub in layers:
         layer = (layer_lb <= pos.nominal_el) & (pos.nominal_el <= layer_ub)
 
@@ -359,9 +351,7 @@ def extra_pos_vertical_nominal(layout):
         # source movements when sources move horizontally. If there are no
         # channels on this layer then a copy of all mid layer speakers is made.
         if np.any(layer):
-            az_range = np.max(np.abs(pos.nominal_az[layer]))
             az_limit = az_range + 40
-            layer_real_el = np.mean(pos[layer].real_el)
         else:
             az_limit = 0.0
             layer_real_el = layer_nominal_el
