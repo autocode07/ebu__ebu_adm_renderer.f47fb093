@@ -465,7 +465,7 @@ def RefElement(name, **kwargs):
 
 
 @attrs
-class TypeAttribute(object):
+class TypeAttribute():
     """Attribute type used to convert *Label and *Definition attributes to and
     from single enum attributes."""
     enum = attrib()
