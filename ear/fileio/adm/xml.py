@@ -902,21 +902,19 @@ def speaker_position_to_xml(parent, obj):
 
 
 def handle_frequency(kwargs, el):
-    frequency = kwargs.setdefault("frequency", Frequency())
-
-    type = el.attrib["typeDefinition"]
-    value = FloatType.loads_func(el.text)
-
-    if type == "lowPass":
-        if frequency.lowPass is not None:
-            raise ValueError("More than one lowPass frequency element specified.")
-        frequency.lowPass = value
-    elif type == "highPass":
-        if frequency.highPass is not None:
-            raise ValueError("More than one highPass frequency element specified.")
-        frequency.highPass = value
+    """TODO: Implement this function"""
+    if "frequency" not in kwargs:
+        kwargs["frequency"] = Frequency()
+    
+    freq_value = FloatType.loads(text(el))
+    type_def = el.attrib.get("typeDefinition")
+    
+    if type_def == "lowPass":
+        kwargs["frequency"].lowPass = freq_value
+    elif type_def == "highPass":
+        kwargs["frequency"].highPass = freq_value
     else:
-        raise ValueError("frequency type must be lowPass or highPass, not {type}".format(type=type))
+        raise ValueError(f"Unknown frequency typeDefinition: {type_def}")
 
 
 def frequency_to_xml(parent, obj):
